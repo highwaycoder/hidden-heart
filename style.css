@@ -1,0 +1,249 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background-color: #110e1a;
+  color: #c8b098;
+  font-family: Georgia, serif;
+  font-size: 1.1em;
+  line-height: 1.9em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 5vh 0;
+}
+
+/* Splash / title screen */
+#splash {
+  text-align: center;
+  animation: fadein 3s ease-in;
+}
+
+.splash-title {
+  font-size: 3em;
+  font-weight: normal;
+  color: #e0c8a8;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.3em;
+}
+
+.splash-subtitle {
+  font-size: 1em;
+  font-style: italic;
+  color: #907860;
+  margin-bottom: 3em;
+}
+
+.audio-setup {
+  margin-bottom: 2.5em;
+}
+
+.audio-hint {
+  font-size: 0.85em;
+  color: #706050;
+  font-style: italic;
+  margin-bottom: 1.2em;
+}
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2em;
+}
+
+.audio-preview-btn {
+  color: #b08060;
+  border: none;
+  border-bottom: 1px solid rgba(176, 128, 96, 0.25);
+  background: none;
+  font-family: Georgia, serif;
+  font-size: 0.9em;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.3s ease, border-color 0.3s ease;
+  white-space: nowrap;
+}
+
+.audio-preview-btn:hover {
+  color: #d4a888;
+  border-bottom-color: rgba(212, 168, 136, 0.5);
+}
+
+.audio-preview-btn.playing {
+  color: #d4a888;
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 140px;
+  height: 2px;
+  background: rgba(176, 128, 96, 0.3);
+  border-radius: 1px;
+  outline: none;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #b08060;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  background: #d4a888;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #b08060;
+  border: none;
+  cursor: pointer;
+}
+
+#splash-start {
+  display: inline-block;
+  color: #b08060;
+  border: none;
+  border-bottom: 1px solid rgba(176, 128, 96, 0.25);
+  background: none;
+  font-family: Georgia, serif;
+  font-size: 1em;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.5s ease, border-color 0.5s ease, opacity 0.5s ease;
+}
+
+#splash-start:hover:not(:disabled) {
+  color: #d4a888;
+  border-bottom-color: rgba(212, 168, 136, 0.5);
+}
+
+#splash-start.splash-start-locked {
+  color: #504540;
+  border-bottom-color: rgba(80, 69, 64, 0.25);
+  cursor: default;
+  opacity: 0.5;
+}
+
+.gate-hint {
+  font-size: 0.75em;
+  color: #504540;
+  margin-top: 0.8em;
+  transition: opacity 0.5s ease;
+}
+
+.gate-hint.hidden {
+  opacity: 0;
+}
+
+#splash.leaving {
+  animation: fadeout 1.5s ease-out forwards;
+}
+
+@keyframes fadeout {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.passage {
+  max-width: 560px;
+  width: 90%;
+}
+
+.passage-text {
+  animation: fadein 2s ease-in;
+}
+
+.choices {
+  margin-top: 2em;
+  animation: fadein 2.5s ease-in;
+}
+
+@keyframes fadein {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.passage-text p {
+  margin-bottom: 1.2em;
+}
+
+.passage-text p:last-child {
+  margin-bottom: 0;
+}
+
+.choice {
+  display: block;
+  color: #b08060;
+  border: none;
+  border-bottom: 1px solid rgba(176, 128, 96, 0.25);
+  background: none;
+  font-family: Georgia, serif;
+  font-size: 1em;
+  line-height: 1.9em;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  margin-top: 1em;
+  width: 100%;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.choice:hover {
+  color: #d4a888;
+  border-bottom-color: rgba(212, 168, 136, 0.5);
+}
+
+.fade-word {
+  transition: opacity 1.8s ease;
+  display: inline;
+}
+
+.fade-word.gone {
+  opacity: 0;
+}
+
+.hero-words {
+  white-space: nowrap;
+  z-index: 10;
+}
+
+.restart {
+  position: fixed;
+  bottom: 3em;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #907860;
+  border: none;
+  background: none;
+  font-family: Georgia, serif;
+  font-size: 0.9em;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 2s ease, color 0.3s ease;
+}
+
+.restart.visible {
+  opacity: 1;
+}
+
+.restart:hover {
+  color: #d4a888;
+}

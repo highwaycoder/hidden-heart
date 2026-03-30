@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hidden Heart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="splash">
+    <h1 class="splash-title">Hidden Heart</h1>
+    <p class="splash-subtitle">A Meditation on Yearning</p>
+
+    <div class="audio-setup">
+      <p class="audio-hint">This experience uses sound. Set a comfortable volume before starting.</p>
+      <div class="audio-controls">
+        <button id="audio-preview" class="audio-preview-btn">preview audio</button>
+        <input id="volume-slider" type="range" min="0" max="100" value="50" class="volume-slider">
+      </div>
+    </div>
+
+    <button id="splash-start" class="splash-start-locked" disabled>begin</button>
+    <p id="splash-gate-hint" class="gate-hint">adjust the volume to continue</p>
+  </div>
+
+  <article data-passage="Start" data-mood="living" class="passage" hidden>
+    <div class="passage-text">
+      <p>Soft light through the window, gentle, golden. The light is leaving, or is it arriving? You can't tell.  You feel the sofa underneath you, cradling you with its soft cushions.  You see the dust in the air floating between you and the TV.  Your living room.  Home.
+      </p>
+    </div>
+    <nav class="choices">
+      <button class="choice" data-to="get up">get up</button>
+      <button class="choice" data-to="sit with the light">sit with the light</button>
+    </nav>
+  </article>
+
+  <article data-passage="sit with the light" data-mood="living" class="passage" hidden>
+    <div class="passage-text">
+      <p>It's comforting. The light feels warm and familiar, hopeful, yet... melancholic.  The rays form shapes on the walls, the curve of a vase dominating the far wall in beautiful amber.</p>
+    </div>
+    <nav class="choices">
+      <button class="choice" data-to="get up">get up</button>
+    </nav>
+  </article>
+
+  <article data-passage="get up" data-mood="living" class="passage" hidden>
+    <div class="passage-text">
+      <p>You stand up and look around the living room, noticing the mundanity of domestic life around you. A cup of tea left to go cold on the coffee table. The faint waft of perfume lingering in the shadow of a person whose presence was felt very recently.  You take a deep breath, snatching up any last samples of them, and smile.</p>
+    </div>
+    <nav class="choices">
+      <button class="choice" data-to="go to the kitchen">go to the kitchen</button>
+      <button class="choice" data-to="go upstairs">go upstairs</button>
+    </nav>
+  </article>
+
+  <article data-passage="go to the kitchen" data-mood="kitchen" class="passage" hidden>
+    <div class="passage-text">
+      <p>As you enter the kitchen, a glint of sunlight from the metal toaster smacks you in the eye — the same light that has been giving you comfort is intense and painful for a brief moment.  You take a step forward out of the direct path of the light, and feel relieved.</p>
+      <p>The oven is still warm, and a tray of crumbs sits on the countertop - leftovers from the cookies they baked earlier. You can still smell the melted chocolate, the aroma is bittersweet.  The cookies are gone.</p>
+    </div>
+    <nav class="choices">
+      <button class="choice" data-to="go upstairs">go upstairs</button>
+    </nav>
+  </article>
+
+  <article data-passage="go upstairs" data-mood="stairs" class="passage" hidden>
+    <div class="passage-text">
+      <p>As you climb the stairs, your legs seem tired, weary of the number of times you've surmounted this domestic obstacle. Only, it's not an obstacle — is it? It's a nexus between two states — the down and the up.</p>
+    </div>
+    <nav class="choices">
+      <button class="choice" data-to="enter the bedroom">enter the bedroom</button>
+      <button class="choice" data-to="stop off in the bathroom first">stop off in the bathroom first</button>
+    </nav>
+  </article>
+
+  <article data-passage="stop off in the bathroom first" data-mood="bathroom" class="passage" hidden>
+    <div class="passage-text">
+      <p>You need a moment to decompress. You open the bathroom window and immediately feel a rush of fresh, cool air hit your skin. You sit here for a while, lost in thought.</p>
+      <p>...</p>
+      <p>You hear your name being called softly from the bedroom. It's time.</p>
+    </div>
+    <nav class="choices">
+      <button class="choice" data-to="enter the bedroom">enter the bedroom</button>
+    </nav>
+  </article>
+
+  <article data-passage="enter the bedroom" data-mood="bedroom" class="passage" data-ending hidden>
+    <div class="passage-text">
+      <p>Here they are. Their beauty is captivating, the gentle curve of their body embossing the duvet. You feel yourself smiling involuntarily, and they smile back.</p>
+      <p>"What are you smiling for, goofball?"</p>
+      <p>"Just... you. I've been thinking about you all day. <span class="hero-words">You're amazing.</span>"</p>
+    </div>
+  </article>
+
+  <button id="restart" class="restart" hidden>start over</button>
+
+  <script src="audio.js"></script>
+  <script src="story.js"></script>
+</body>
+</html>
